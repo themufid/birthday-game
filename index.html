@@ -9,7 +9,12 @@
 <meta name="description" content="A Magical Journey to the Most Special Birthday!" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./icon-192.png" />
-<link rel="apple-touch-icon" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Afifah's Birthday Adventure" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<script>addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;dispatchEvent(new Event('aba-bip'))})</script>
 </head>
 <body>
 <canvas id="gl"></canvas><div id="ui"></div>

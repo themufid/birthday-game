@@ -1,1 +1,79 @@
-{"name":"Afifah's Birthday Adventure","short_name":"Afifah's Birthday Adventure","description":"A Magical Journey to the Most Special Birthday!","lang":"id","start_url":"./","scope":"./","display":"fullscreen","background_color":"#ffb3d1","theme_color":"#ff8fb8","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{
+ "id": "./",
+ "name": "Afifah's Birthday Adventure",
+ "short_name": "Afifah's Birthday Adventure",
+ "description": "A Magical Journey to the Most Special Birthday!",
+ "lang": "id",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#ffb3d1",
+ "theme_color": "#ff8fb8",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "prefer_related_applications": false,
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "ss-p0.jpg",
+   "sizes": "540x1080",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Menu utama"
+  },
+  {
+   "src": "ss-p3.jpg",
+   "sizes": "540x1080",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Kerajaan Permen"
+  },
+  {
+   "src": "ss-p6.jpg",
+   "sizes": "540x1080",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Desa Kotak Kado"
+  },
+  {
+   "src": "ss-l0.jpg",
+   "sizes": "1280x720",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Menu utama"
+  }
+ ]
+}
