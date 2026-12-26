@@ -1,0 +1,1 @@
+import {open} from './lib.mjs';const {p,b}=await open();for(let n=1;n<9;n++){await p.evaluate(n=>__qa.game.playLevel(n),n);await p.waitForTimeout(1100);console.log(n,await p.evaluate(()=>{__qa.skip();__qa.sim(1);__qa.draw();const i=__qa.stage.r.info;return [i.render.calls,i.render.triangles,i.memory.geometries,i.memory.textures].join(' ')}))}await b.close();

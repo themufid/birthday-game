@@ -1,0 +1,6 @@
+import {open} from './lib.mjs';import fs from 'fs';
+// jalankan bot lalu cetak jejak
+const src=fs.readFileSync('qa/bot.mjs','utf8');const body=src.slice(src.indexOf('await p.evaluate(()=>{const q=__qa,I'),src.indexOf('for(const n of only)'));
+const {p,b}=await open();const AsyncF=Object.getPrototypeOf(async function(){}).constructor;await new AsyncF('p',body)(p);
+const [n,x,y,z,T]=process.argv.slice(2).map(Number);await p.evaluate(n=>__qa.game.playLevel(n),n);await p.waitForTimeout(1300);
+console.log(await p.evaluate(async([n,x,y,z,T])=>{const q=__qa;for(let i=0;i<14;i++){q.skip();await q.run(.3)}const l=q.stage.cur;if(n===1)for(const i of ['lilin-1','lilin-2','balon-1']){l.done(i);l.ents.find(e=>e.id===i).on=false}if(n===3)for(let i=1;i<(z<-55?8:3);i++){l.done('bahan-'+i);l.ents.find(e=>e.id==='bahan-'+i).on=false}if(n===6){l.done('surat');for(let i=1;i<9;i++){l.done('undangan-'+i);l.ents.find(e=>e.id==='undangan-'+i).on=false}}l.p.set(x,y,z);l.cp.set(x,y,z);const o=[];const u=l.update.bind(l);let k=0;l.update=d=>{u(d);if(k++%5==0)o.push([l.p.x,l.p.y,l.p.z].map(v=>v.toFixed(1)).join()+(l.ground?'g':'')+' j'+q.input.jx.toFixed(1)+','+q.input.jy.toFixed(1)+' >'+(l.goal()?.toArray().map(v=>v.toFixed(0)).join()))};await q.play(n,T);return o.join('\n')},[n,x,y,z,T]));await b.close();

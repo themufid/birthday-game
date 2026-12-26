@@ -1,0 +1,8 @@
+import {open} from './lib.mjs';const vp=process.argv[2]==='l'?{width:1280,height:720}:undefined;const {p,b,errs,shot}=await open({vp,touch:!vp});const S=vp?'EL':'E';
+await p.evaluate(()=>{const q=__qa;q.upd(s=>{for(let i=1;i<16;i++)s.items['1:balon-'+i]=1;for(let i=1;i<11;i++)s.items['1:kado-'+i]=1;s.run={lv:8,cp:[0,.1,12],got:Array.from({length:10},(_,i)=>'hias-'+(i+1)),hearts:5,score:0}});q.game.playLevel(8,true)});await p.waitForTimeout(1500);
+const st=()=>p.evaluate(()=>__qa.g().end?.step);const until=(s,t=40)=>p.evaluate(([s,t])=>__qa.run(t,()=>__qa.g().end?.step===s),[s,t]);const run=t=>p.evaluate(t=>__qa.run(t),t);
+console.log(await until('kejutan'));await run(1.3);await shot(S+'1');console.log(await until('tiup'));await run(1.5);await shot(S+'2');
+await p.evaluate(()=>document.querySelector('.blow').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})));await run(1.1);await shot(S+'3');console.log(await until('hbd'));await run(2);await shot(S+'4');
+for(const [s,n] of [['pesan','5'],['kakak','6'],['hadiah','7']]){await p.evaluate(()=>document.querySelector('.bt .btn,.endb>.btn').click());console.log(await until(s));await run(1);await shot(S+n)}
+for(let i=0;i<3;i++){await p.evaluate(()=>document.querySelector('.gbox').click());await p.waitForTimeout(60)}console.log(await until('isi'));await run(.6);await shot(S+'8');await p.evaluate(()=>document.querySelector('.endb>.btn').click());console.log(await until('akhir'));await run(2);await shot(S+'9');
+console.log(await p.evaluate(()=>[...document.querySelectorAll('.four .btn')].map(x=>x.textContent).join('|')+JSON.stringify([__qa.g().save.finished,__qa.g().save.costumes])));console.log('ERR',errs.join('\n'));await b.close();

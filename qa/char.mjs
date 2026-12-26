@@ -1,0 +1,3 @@
+import {chromium} from 'playwright-core';const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1800,height:1400}});p.on('console',m=>['error','warning'].includes(m.type())&&console.log(m.text().slice(0,600)));p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://127.0.0.1:5199/qa/char.html');await p.waitForFunction('window.ready',null,{timeout:60000});
+const s=JSON.parse(process.argv[2]);for(const [n,c,cols,w,h] of s){await p.evaluate(([c,cols,w,h])=>shot(c,cols,w,h),[c,cols,w,h]);await p.locator('canvas').screenshot({path:`/home/claude/ref/${n}.png`})}await b.close();
